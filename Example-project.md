@@ -30,7 +30,7 @@ connection.Execute( _SqlCreateTable );
 ```
 
 ### Host the application
-We create a new TestServer and use our own MemroyDbConnectionFactory implementation to force the web application in using MemroyDbConnection during the testing.
+We create a new TestServer and use our own MemroyDbConnectionFactory implementation to force the web application in using MemroyDbConnection during the tests.
 ```
 var hostBuilder =  Host.CreateDefaultBuilder(  )
     .ConfigureWebHostDefaults( webBuilder =>
