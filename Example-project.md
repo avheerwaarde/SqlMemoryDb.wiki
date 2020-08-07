@@ -22,7 +22,7 @@ The magic for each test happens in the class `WebTestBuilder`. The class will co
 
 ### Initialize the database
 We will start with an empty the database for each test. Clear the database and create the ToDo table. It currently is just a single table, but you may want to use an external file with a complete SQL create script and initial data inserts.
-```
+```C#
 var connection = (MemoryDbConnection)new MemoryDbConnectionFactory(  ).Create(  );
 Database = connection.GetMemoryDatabase( );
 Database.Clear(  );
@@ -31,7 +31,7 @@ connection.Execute( _SqlCreateTable );
 
 ### Host the application
 We create a new TestServer and use our own MemroyDbConnectionFactory implementation to force the web application in using MemroyDbConnection during the tests.
-```
+```C#
 var hostBuilder =  Host.CreateDefaultBuilder(  )
     .ConfigureWebHostDefaults( webBuilder =>
     {
@@ -52,7 +52,7 @@ host.Start();
 ### Create a HttpClient instance
 The web application uses cookies for session and anti forgery token. The HttpClient does not handle cookies automatically, but needs delegate class. The class TestHttpClientHandler contains a CookieCollection and will store new  cookies in it.
 Warning: You may need a static HttpClient instance if you run out of sockets. 
-```
+```C#
 Client = new HttpClient( new TestHttpClientHandler( Server.CreateHandler() ) ) { BaseAddress = Server.BaseAddress };
 ```
 
@@ -64,7 +64,7 @@ Act|Do a HTTP GET or HTTP POST via the HttpClient instance (Client) of the WebTe
 Assert|Verify that the action is performed properly. This may mean verify the HTTP result code, page returned or database modifications
 
 ### example test method
-```
+```C#
 /// <summary>
 /// If we have a rows in the table, make sure they are shown in the table.
 /// Steps:
